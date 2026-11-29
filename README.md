@@ -47,7 +47,7 @@ The following Brother QL label printers are supported:
 - **5xx series**: QL-560, QL-570, QL-580N
 - **6xx series**: QL-600, QL-650TD
 - **7xx series**: QL-700 ✅, QL-710W, QL-720NW
-- **8xx series**: QL-800, QL-810W, QL-820NWB ✅
+- **8xx series**: QL-800 ✅, QL-810W, QL-820NWB ✅
 
 **Legend:**
 - ✅ = Tested and confirmed working
