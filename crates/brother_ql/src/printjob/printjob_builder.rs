@@ -107,8 +107,12 @@ impl PrintJobBuilder<HasImages> {
     /// Build the final print job
     ///
     /// # Errors
-    /// Returns an error if any image dimensions don't match the media requirements.
+    /// Returns an error if high-DPI mode is enabled with two-color media or if
+    /// any image dimensions don't match the media requirements.
     pub fn build(self) -> Result<PrintJob, PrintJobCreationError> {
+        if self.high_dpi && self.media.supports_color() {
+            return Err(PrintJobCreationError::HighDpiWithTwoColor { media: self.media });
+        }
         let raster_images = self
             .images
             .into_iter()
@@ -139,6 +143,7 @@ impl<State> PrintJobBuilder<State> {
     /// Enable or disable high-DPI mode.
     ///
     /// High-DPI mode uses 600 DPI along the media feed direction and 300 DPI across it.
+    /// It requires monochrome media.
     /// In high-DPI mode, die-cut images must have twice their standard pixel height.
     /// For continuous media, supply twice as many rows to preserve the printed length.
     /// Generally not recommended unless you need maximum quality.

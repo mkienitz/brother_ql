@@ -16,7 +16,8 @@ use crate::{media::Media, status::ErrorFlags};
 
 /// Errors related to print job validation
 ///
-/// Returned when creating a [`PrintJob`][crate::printjob::PrintJob] when image dimensions don't match media requirements.
+/// Returned when settings or images are incompatible with the selected media
+/// while creating a [`PrintJob`][crate::printjob::PrintJob].
 #[derive(Error, Debug)]
 pub enum PrintJobCreationError {
     /// Image dimensions don't match the selected media type
@@ -36,6 +37,13 @@ pub enum PrintJobCreationError {
         expected_height: Option<u32>,
         /// Actual image height in pixels
         actual_height: u32,
+    },
+
+    /// High-DPI mode requires monochrome media.
+    #[error("High-DPI mode requires monochrome media (selected {media})")]
+    HighDpiWithTwoColor {
+        /// Selected two-color media
+        media: Media,
     },
 
     /// Image I/O error from the image crate

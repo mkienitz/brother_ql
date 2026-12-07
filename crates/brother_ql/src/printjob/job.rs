@@ -367,6 +367,26 @@ mod tests {
     }
 
     #[test]
+    fn two_color_media_requires_standard_dpi() {
+        let media = Media::C62R;
+        let build = |high_dpi| {
+            PrintJobBuilder::new(media)
+                .add_label(test_image(media))
+                .high_dpi(high_dpi)
+                .build()
+        };
+
+        assert!(matches!(
+            build(true),
+            Err(PrintJobCreationError::HighDpiWithTwoColor { media: Media::C62R })
+        ));
+        assert!(matches!(
+            build(false).unwrap().raster_images.as_slice(),
+            [RasterImage::TwoColor { .. }]
+        ));
+    }
+
+    #[test]
     fn dimension_mismatch_error() {
         let wrong_image =
             DynamicImage::ImageRgb8(RgbImage::from_pixel(100, 100, image::Rgb([255, 255, 255])));
