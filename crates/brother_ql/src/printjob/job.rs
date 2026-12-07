@@ -51,7 +51,7 @@ pub struct PrintJob {
     pub(crate) raster_images: Vec<RasterImage>,
     /// Media type (e.g., C62, D24)
     pub(crate) media: Media,
-    /// Use high-DPI mode (600 DPI instead of 300 DPI)
+    /// Use 600 DPI along the media feed direction
     pub(crate) high_dpi: bool,
     /// Use TIFF compression (not yet implemented, currently ignored)
     pub(crate) compressed: bool,
@@ -215,7 +215,7 @@ impl PrintJob {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::printjob::PrintJobBuilder;
+    use crate::{error::PrintJobCreationError, printjob::PrintJobBuilder};
     use image::{DynamicImage, RgbImage};
 
     /// Create a synthetic white image matching the given media dimensions
@@ -303,6 +303,67 @@ mod tests {
             .build()
             .unwrap();
         assert_eq!(job.cut_behavior, CutBehavior::CutAtEnd);
+    }
+
+    #[test]
+    fn die_cut_height_follows_feed_resolution() {
+        let media = Media::D29x90;
+        for (high_dpi, expected_height, rejected_height) in
+            [(false, 991_u32, 1982), (true, 1982, 991)]
+        {
+            let build = |height| {
+                let image = DynamicImage::ImageRgb8(RgbImage::from_pixel(
+                    media.width_dots(),
+                    height,
+                    image::Rgb([255, 255, 255]),
+                ));
+                PrintJobBuilder::new(media)
+                    .add_label(image)
+                    .high_dpi(high_dpi)
+                    .build()
+            };
+
+            let bytes = build(expected_height).unwrap().compile();
+            let print_information = bytes
+                .windows(11)
+                .find(|window| window.starts_with(b"\x1biz"))
+                .unwrap();
+            assert_eq!(print_information[7..11], expected_height.to_le_bytes());
+            let expanded_mode = bytes
+                .windows(4)
+                .find(|window| window.starts_with(b"\x1biK"))
+                .unwrap();
+            assert_eq!(expanded_mode[3] & 0x40 != 0, high_dpi);
+            let raster_lines = bytes
+                .windows(3)
+                .filter(|window| *window == b"g\x00\x5a")
+                .count();
+            assert_eq!(raster_lines, expected_height as usize);
+
+            let error = build(rejected_height).unwrap_err();
+            let PrintJobCreationError::DimensionMismatch {
+                expected_height: reported_height,
+                actual_height,
+                ..
+            } = error
+            else {
+                panic!("expected a dimension mismatch, got {error:?}");
+            };
+            assert_eq!(reported_height, Some(expected_height));
+            assert_eq!(actual_height, rejected_height);
+        }
+    }
+
+    #[test]
+    fn high_dpi_continuous_media_accepts_an_odd_height() {
+        let media = Media::C62;
+        let image = DynamicImage::new_rgb8(media.width_dots(), 101);
+        let job = PrintJobBuilder::new(media)
+            .high_dpi(true)
+            .add_label(image)
+            .build()
+            .unwrap();
+        assert_eq!(job.raster_images[0].height(), 101);
     }
 
     #[test]

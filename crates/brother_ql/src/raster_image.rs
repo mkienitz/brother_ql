@@ -29,7 +29,11 @@ fn debug_raster_layer(layer: &RasterLayer, f: &mut fmt::Formatter) -> fmt::Resul
 }
 
 impl RasterImage {
-    pub(crate) fn new(img: DynamicImage, media: Media) -> Result<Self, PrintJobCreationError> {
+    pub(crate) fn new(
+        img: DynamicImage,
+        media: Media,
+        high_dpi: bool,
+    ) -> Result<Self, PrintJobCreationError> {
         let (width, height) = img.dimensions();
         // Always check width, for die-cut labels, also check height
         if media.width_dots() != width {
@@ -40,13 +44,16 @@ impl RasterImage {
                 actual_height: height,
             });
         }
-        if let Some(length_dots) = media.length_dots()
-            && length_dots != height
+        let expected_height = media
+            .length_dots()
+            .map(|length| if high_dpi { length * 2 } else { length });
+        if let Some(expected_height) = expected_height
+            && expected_height != height
         {
             return Err(PrintJobCreationError::DimensionMismatch {
                 expected_width: media.width_dots(),
                 actual_width: width,
-                expected_height: Some(length_dots),
+                expected_height: Some(expected_height),
                 actual_height: height,
             });
         }

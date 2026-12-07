@@ -112,7 +112,7 @@ impl PrintJobBuilder<HasImages> {
         let raster_images = self
             .images
             .into_iter()
-            .map(|img| RasterImage::new(img, self.media))
+            .map(|img| RasterImage::new(img, self.media, self.high_dpi))
             .collect::<Result<Vec<_>, _>>()?;
         Ok(PrintJob {
             no_copies: self.no_copies,
@@ -136,9 +136,11 @@ impl<State> PrintJobBuilder<State> {
         self
     }
 
-    /// Enable or disable high-DPI mode (600 DPI instead of 300 DPI)
+    /// Enable or disable high-DPI mode.
     ///
-    /// When enabled, your image must be double the resolution along its length.
+    /// High-DPI mode uses 600 DPI along the media feed direction and 300 DPI across it.
+    /// In high-DPI mode, die-cut images must have twice their standard pixel height.
+    /// For continuous media, supply twice as many rows to preserve the printed length.
     /// Generally not recommended unless you need maximum quality.
     ///
     /// **Default**: `false`
