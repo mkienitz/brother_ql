@@ -51,6 +51,21 @@
               numtideDevshell = "default";
               path = ./.;
             };
+            crates."brother-label" =
+              let
+                usbInputs = {
+                  # libusb1-sys calls sw_vers on macOS before probing for libusb.
+                  nativeBuildInputs = [
+                    pkgs.pkg-config
+                  ]
+                  ++ lib.optional pkgs.stdenv.buildPlatform.isDarwin pkgs.darwin.DarwinTools;
+                  buildInputs = [ pkgs.libusb1 ];
+                };
+              in
+              {
+                depsDrvConfig.mkDerivation = usbInputs;
+                drvConfig.mkDerivation = usbInputs;
+              };
           };
 
           devshells.default = {
