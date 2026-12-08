@@ -9,7 +9,7 @@ repository.workspace = true
 
 [dependencies]
 anyhow = "1.0.105"
-brother_ql = { version = "3.0.6", path = "../brother_ql", features = [
+brother_ql = { version = "3.0.7", path = "../brother_ql", features = [
   "clap",
   "usb",
   "test-labels",

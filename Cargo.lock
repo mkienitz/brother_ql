@@ -298,7 +298,7 @@ dependencies = [
 
 [[package]]
 name = "brother_ql"
-version = "3.0.6"
+version = "3.0.7"
 dependencies = [
  "bitflags",
  "clap",

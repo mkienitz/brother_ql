@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.0.7] - 2026-12-08
+
+### Bug Fixes
+- Input images for die-cut labels must have 2x length-wise resolution when high-dpi is used ([6ce6bcd](https://github.com/mkienitz/brother_ql/commit/6ce6bcd2edddc9c276fb57e54bf25fd57973e487))
+- Two-color media is incompatible with high-dpi mode ([3a425ae](https://github.com/mkienitz/brother_ql/commit/3a425ae8b2bb4c18819b66176bc991fbf51c134d))
+- Feature-scope doctests ([e1145c7](https://github.com/mkienitz/brother_ql/commit/e1145c7e7bbc2b8e97196cc5fe874bf1ebd71a72))
+
+
+### Miscellaneous
+- Update dependencies ([a32d897](https://github.com/mkienitz/brother_ql/commit/a32d897c06f4e236e30720a7723a8a03fa60ff42))
+
 ## [3.0.6] - 2026-11-04
 
 ### Features
