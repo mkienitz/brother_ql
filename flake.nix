@@ -30,13 +30,15 @@
         inputs.treefmt-nix.flakeModule
       ];
 
-      flake = { };
-
       systems = [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
+
+      flake.overlays.default = _final: prev: {
+        brother-label = inputs.self.packages.${prev.stdenv.hostPlatform.system}.cli;
+      };
 
       perSystem =
         {
