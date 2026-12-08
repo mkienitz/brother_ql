@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.4] - 2026-12-08
+
+### Miscellaneous
+- Update dependencies ([a32d897](https://github.com/mkienitz/brother_ql/commit/a32d897c06f4e236e30720a7723a8a03fa60ff42))
+
 ## [0.3.3] - 2026-11-04
 
 ### Miscellaneous
