@@ -30,7 +30,8 @@
 //!
 //! ## USB Printing (requires `usb` feature)
 //!
-//! ```no_run
+#![cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+#![cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
 //! use brother_ql::{
 //!     connection::{PrinterConnection, UsbConnection, UsbConnectionInfo},
 //!     media::Media,
@@ -133,7 +134,8 @@
 //!
 //! Check printer status, errors, and media information:
 //!
-//! ```no_run
+#![cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+#![cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
 //! # use brother_ql::connection::{PrinterConnection, UsbConnection, UsbConnectionInfo};
 //! # use brother_ql::printer::PrinterModel;
 //! # fn example() -> Result<(), Box<dyn std::error::Error>> {

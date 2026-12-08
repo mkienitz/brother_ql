@@ -163,7 +163,8 @@ pub(super) mod sealed {
 /// - [`get_status`](PrinterConnection::get_status) - Read detailed printer status
 ///
 /// # Example
-/// ```no_run
+#[cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+#[cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
 /// # use brother_ql::{
 /// #     connection::{PrinterConnection, UsbConnection, UsbConnectionInfo},
 /// #     media::Media,
@@ -207,7 +208,8 @@ pub trait PrinterConnection: ConnectionImpl {
     /// - `1+`: Specific page number that failed during printing
     ///
     /// # Example
-    /// ```no_run
+    #[cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+    #[cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
     /// # use brother_ql::{
     /// #     connection::{PrinterConnection, UsbConnection, UsbConnectionInfo},
     /// #     media::Media,
@@ -311,7 +313,8 @@ pub trait PrinterConnection: ConnectionImpl {
     /// - Timeout occurs while waiting for response
     ///
     /// # Example
-    /// ```no_run
+    #[cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+    #[cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
     /// # use brother_ql::{
     /// #     connection::{PrinterConnection, UsbConnection, UsbConnectionInfo},
     /// #     printer::PrinterModel,

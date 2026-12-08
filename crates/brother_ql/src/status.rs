@@ -24,7 +24,8 @@ bitflags! {
 /// - **ReplaceMediaError**: The media needs to be replaced
 ///
 /// # Example
-/// ```no_run
+#[cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+#[cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
 /// # use brother_ql::{
 /// #     connection::{PrinterConnection, UsbConnection, UsbConnectionInfo},
 /// #     printer::PrinterModel,
@@ -206,7 +207,8 @@ impl TryFrom<u8> for Notification {
 /// - **phase**: Current operational phase (receiving or printing)
 ///
 /// # Example
-/// ```no_run
+#[cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+#[cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
 /// # use brother_ql::{
 /// #     connection::{PrinterConnection, UsbConnection, UsbConnectionInfo},
 /// #     printer::PrinterModel,
@@ -256,7 +258,8 @@ impl StatusInformation {
     /// Returns `true` if the [`errors`](Self::errors) field contains any error flags.
     ///
     /// # Example
-    /// ```no_run
+    #[cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+    #[cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
     /// # use brother_ql::{
     /// #     connection::{PrinterConnection, UsbConnection, UsbConnectionInfo},
     /// #     printer::PrinterModel,

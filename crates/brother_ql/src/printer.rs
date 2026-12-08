@@ -31,7 +31,8 @@
 //! # Usage
 //!
 //! With USB connections:
-//! ```no_run
+#![cfg_attr(all(doctest, not(feature = "usb")), doc = "```text")]
+#![cfg_attr(any(not(doctest), feature = "usb"), doc = "```no_run")]
 //! # use brother_ql::{connection::UsbConnectionInfo, printer::PrinterModel};
 //! let info = UsbConnectionInfo::from_model(PrinterModel::QL820NWB);
 //! ```
