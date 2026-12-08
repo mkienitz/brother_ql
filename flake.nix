@@ -51,8 +51,6 @@
               numtideDevshell = "default";
               path = ./.;
             };
-            crates."brother_ql" = { };
-            crates."brother_ql_cli" = { };
           };
 
           devshells.default = {
@@ -105,7 +103,7 @@
             };
           };
 
-          packages.default = config.perSystem.packages.lib;
+          packages.default = config.packages.lib;
           packages.lib = config.nci.outputs.brother_ql.packages.release;
           packages.cli = config.nci.outputs.brother-label.packages.release;
         };
