@@ -19,7 +19,7 @@
 //! - [`PrinterModel::QL720NW`]
 //!
 //! ## 8xx Series
-//! - [`PrinterModel::QL800`]
+//! - [`PrinterModel::QL800`] ✅ (tested and confirmed working)
 //! - [`PrinterModel::QL810W`]
 //! - [`PrinterModel::QL820NWB`] ✅ (tested and confirmed working)
 //!
